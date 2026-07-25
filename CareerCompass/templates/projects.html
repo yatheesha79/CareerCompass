@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Projects - CareerCompass</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body class="dark-dashboard">
+
+
+<nav>
+
+<h1>
+CareerCompass 🚀
+</h1>
+
+
+<div>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/progress">Skills</a>
+
+<a href="/certificates">Certificates</a>
+
+<a href="/ai-mentor">AI Mentor 🤖</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+<section class="dashboard-container">
+
+
+
+<h2>
+Your Projects 💻
+</h2>
+
+
+<p>
+Build and track your practical experience for placements.
+</p>
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Add New Project 🚀
+</h3>
+
+
+
+<form method="POST">
+
+
+
+<input
+
+class="dark-input"
+
+type="text"
+
+name="project_name"
+
+placeholder="Project Name"
+
+required
+
+>
+
+
+
+
+<input
+
+class="dark-input"
+
+type="text"
+
+name="technology"
+
+placeholder="Technology Used"
+
+required
+
+>
+
+
+
+
+
+<select
+
+class="dark-input"
+
+name="status"
+
+>
+
+
+<option value="Completed">
+Completed
+</option>
+
+
+<option value="In Progress">
+In Progress
+</option>
+
+
+</select>
+
+
+
+
+
+
+<button class="tool-button" type="submit">
+
+Add Project +
+
+</button>
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Your Projects 🚀
+</h3>
+
+
+
+
+
+{% if projects %}
+
+
+
+{% for project in projects %}
+
+
+
+
+<div class="skill-card">
+
+
+<h3>
+🚀 {{project[0]}}
+</h3>
+
+
+
+<p>
+🛠 Technology:
+{{project[1]}}
+</p>
+
+
+
+<p>
+📌 Status:
+{{project[2]}}
+</p>
+
+
+
+</div>
+
+
+
+
+{% endfor %}
+
+
+
+
+{% else %}
+
+
+
+<p>
+No projects added yet.
+Start adding your projects.
+</p>
+
+
+
+{% endif %}
+
+
+
+
+
+</div>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+<h2>
+CareerCompass 🚀
+</h2>
+
+
+<p>
+Showcase your journey from learning to placement.
+</p>
+
+
+</footer>
+
+
+
+</body>
+
+</html>

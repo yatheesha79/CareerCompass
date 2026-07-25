@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Career Mentor - CareerCompass</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body class="dark-dashboard">
+
+
+<nav>
+
+<h1>
+CareerCompass 🚀
+</h1>
+
+
+<div>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/careers">Careers</a>
+
+<a href="/progress">Skills</a>
+
+<a href="/projects">Projects</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+<section class="dashboard-container">
+
+
+<div class="dashboard-card">
+
+
+<h1>
+AI Career Mentor 🤖
+</h1>
+
+
+<p>
+Your personalized career guidance based on your skills,
+projects and career goal.
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+{% if advice %}
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Career Goal 🎯
+</h3>
+
+
+<h2>
+{{advice.career}}
+</h2>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Current Level 📊
+</h3>
+
+
+<p>
+💡 {{advice.message}}
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Your Strengths 💪
+</h3>
+
+
+
+{% if advice.strengths %}
+
+
+{% for item in advice.strengths %}
+
+
+<p>
+✅ {{item}}
+</p>
+
+
+{% endfor %}
+
+
+
+{% else %}
+
+
+<p>
+No completed skills yet.
+</p>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Skills To Improve 📚
+</h3>
+
+
+
+{% for item in advice.missing %}
+
+
+<p>
+🔹 {{item}}
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Personalized Roadmap 🛣️
+</h3>
+
+
+
+{% for item in advice.roadmap %}
+
+
+<p>
+{{loop.index}} ➜ {{item}}
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Recommended Projects 💻
+</h3>
+
+
+
+{% for item in advice.projects %}
+
+
+<p>
+🚀 {{item}}
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+
+
+
+{% else %}
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+No Career Data Found
+</h3>
+
+
+<p>
+Add skills, projects and certificates to get AI guidance.
+</p>
+
+
+</div>
+
+
+
+{% endif %}
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+
+<h2>
+CareerCompass 🚀
+</h2>
+
+
+<p>
+Your personal AI career mentor from learning to placement.
+</p>
+
+
+</footer>
+
+
+
+
+</body>
+
+</html>

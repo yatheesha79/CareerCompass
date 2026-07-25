@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Progress Tracker - CareerCompass</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body class="dark-dashboard">
+
+
+<nav>
+
+<h1>CareerCompass 🚀</h1>
+
+
+<div>
+
+<a href="/">Home</a>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/ai-mentor">AI Mentor 🤖</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+
+</nav>
+
+
+
+
+
+<section class="dashboard-container">
+
+
+<h2>
+Skill Progress Tracker 📈
+</h2>
+
+
+<p>
+Track your learning journey and improve your placement readiness.
+</p>
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Add New Skill 🛠️
+</h3>
+
+
+
+<form method="POST">
+
+
+
+<input
+class="dark-input"
+type="text"
+name="skill"
+placeholder="Enter skill name"
+required
+>
+
+
+
+<select
+class="dark-input"
+name="status"
+>
+
+
+<option>
+Completed
+</option>
+
+
+<option>
+Learning
+</option>
+
+
+<option>
+Not Started
+</option>
+
+
+</select>
+
+
+
+
+<button class="tool-button" type="submit">
+
+Add Skill +
+
+</button>
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Your Skills 🚀
+</h3>
+
+
+
+
+{% if progress %}
+
+
+
+{% for item in progress %}
+
+
+
+<div class="skill-card">
+
+
+<h3>
+{{item[0]}}
+</h3>
+
+
+{% if item[1] == "Completed" %}
+
+<p>
+Status : ✅ Completed
+</p>
+
+
+<div class="progress-bar">
+
+<div class="progress-fill"
+style="width:100%;">
+</div>
+
+</div>
+
+
+
+{% elif item[1] == "Learning" %}
+
+
+<p>
+Status : ⏳ Learning
+</p>
+
+
+<div class="progress-bar">
+
+<div class="progress-fill"
+style="width:50%;">
+</div>
+
+</div>
+
+
+
+{% else %}
+
+
+<p>
+Status : ⚪ Not Started
+</p>
+
+
+<div class="progress-bar">
+
+<div class="progress-fill"
+style="width:10%;">
+</div>
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+
+{% else %}
+
+
+<p>
+No skills added yet.
+Start adding your skills.
+</p>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+<footer>
+
+<h2>
+CareerCompass 🚀
+</h2>
+
+
+<p>
+Track your journey towards placement.
+</p>
+
+
+</footer>
+
+
+
+
+</body>
+
+</html>

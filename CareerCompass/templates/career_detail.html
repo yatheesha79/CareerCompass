@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>{{career.name}} - CareerCompass</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body class="dark-dashboard">
+
+
+<nav>
+
+<h1>CareerCompass 🚀</h1>
+
+<div>
+
+<a href="/">Home</a>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/ai-mentor">AI Mentor 🤖</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+
+
+
+<section class="dashboard-container">
+
+
+<div class="dashboard-card">
+
+
+<h1>
+{{career.name}}
+</h1>
+
+
+<p>
+{{career.about}}
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Average Salary 💰
+</h3>
+
+
+<h2>
+{{career.salary}}
+</h2>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Industry Demand 📈
+</h3>
+
+
+<p>
+{{career.demand}}
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Future Scope 🚀
+</h3>
+
+
+
+{% for item in career.scope %}
+
+
+<p>
+🌟 {{item}}
+</p>
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Skills Required 🛠️
+</h3>
+
+
+{% for item in career.skills %}
+
+
+<p>
+✅ {{item}}
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Career Roadmap 🛣️
+</h3>
+
+
+
+{% for item in career.roadmap %}
+
+
+<p>
+{{loop.index}} ➜ {{item}}
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Learning Resources 📚
+</h3>
+
+
+
+{% for item in career.resources %}
+
+
+<p>
+📖 {{item}}
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+
+</section>
+
+
+
+
+
+<footer>
+
+<h2>
+CareerCompass 🚀
+</h2>
+
+
+<p>
+Your personal career mentor from learning to placement.
+</p>
+
+
+</footer>
+
+
+
+</body>
+
+</html>

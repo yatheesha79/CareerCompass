@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dashboard - CareerCompass</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body class="dark-dashboard">
+
+
+<nav>
+
+<h1>CareerCompass 🚀</h1>
+
+
+<div>
+
+<a href="/">Home</a>
+
+<a href="/careers">Careers</a>
+
+<a href="/progress">Progress Tracker</a>
+
+<a href="/certificates">Certificates</a>
+
+<a href="/projects">Projects</a>
+
+<a href="/ai-mentor">AI Mentor 🤖</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+
+</nav>
+
+
+
+
+
+<section class="dashboard-container">
+
+
+<h2>
+Welcome {{username}} 🎉
+</h2>
+
+
+
+
+
+<div class="dashboard-card">
+
+<h3>
+Your Career Goal 🎯
+</h3>
+
+<h2>
+{{career_goal}}
+</h2>
+
+</div>
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+<h3>
+Your Skill Progress 📈
+</h3>
+
+
+<h2>
+{{percentage}}% Completed
+</h2>
+
+
+
+<div class="progress-bar">
+<div class="progress-fill">
+</div>
+
+
+</div>
+
+
+
+{% for item in progress %}
+
+<p>
+✅ {{item[0]}} -
+{{item[1]}}
+</p>
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+<h3>
+Placement Readiness 🚀
+</h3>
+
+
+
+<div class="readiness-box">
+
+<p>
+Skills:
+{{skills_score}}%
+</p>
+
+
+<p>
+Projects:
+{{projects_score}}%
+</p>
+
+
+<p>
+Resume:
+{{resume_score}}%
+</p>
+
+
+<p>
+Communication:
+{{communication_score}}%
+</p>
+
+
+</div>
+
+
+
+<h2>
+Overall:
+{{overall_score}}%
+</h2>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Career Tools 🛠️
+</h3>
+
+
+
+<a class="tool-button" href="/progress">
+Manage Skills
+</a>
+
+
+<a class="tool-button" href="/projects">
+Manage Projects
+</a>
+
+
+<a class="tool-button" href="/certificates">
+Manage Certificates
+</a>
+
+
+<a class="tool-button" href="/ai-mentor">
+Open AI Mentor 🤖
+</a>
+
+
+
+</div>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+<h2>
+CareerCompass 🚀
+</h2>
+
+
+<p>
+Your personal career mentor from learning to placement.
+</p>
+
+
+</footer>
+
+
+
+
+</body>
+
+</html>

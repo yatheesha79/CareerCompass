@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Certificates - CareerCompass</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body class="dark-dashboard">
+
+
+<nav>
+
+<h1>
+CareerCompass 🚀
+</h1>
+
+
+<div>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/progress">Skills</a>
+
+<a href="/projects">Projects</a>
+
+<a href="/ai-mentor">AI Mentor 🤖</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+<section class="dashboard-container">
+
+
+<h2>
+Your Certificates 🏆
+</h2>
+
+
+<p>
+Track your learning achievements and certifications.
+</p>
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Add Certificate 📜
+</h3>
+
+
+
+<form method="POST">
+
+
+
+<input
+
+class="dark-input"
+
+type="text"
+
+name="certificate"
+
+placeholder="Enter certificate name"
+
+required
+
+>
+
+
+
+<button class="tool-button" type="submit">
+
+Add Certificate +
+
+</button>
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Your Achievements 🚀
+</h3>
+
+
+
+
+{% if certificates %}
+
+
+
+{% for item in certificates %}
+
+
+
+<div class="skill-card">
+
+
+<h3>
+🏆 {{item[0]}}
+</h3>
+
+
+<p>
+Certificate Added Successfully ✅
+</p>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+
+{% else %}
+
+
+<p>
+No certificates added yet.
+</p>
+
+
+{% endif %}
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+
+<h2>
+CareerCompass 🚀
+</h2>
+
+
+<p>
+Your learning achievements in one place.
+</p>
+
+
+</footer>
+
+
+
+
+</body>
+
+</html>
